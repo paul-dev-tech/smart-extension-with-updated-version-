@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="nav">
-    <a class="brand" href="index.html">ELECTROTECH</a>
+  <nav class="nav topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span><span>ELECTROTECH</span></a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="background.html">Background</a></li>
@@ -21,28 +21,34 @@
       <li><a href="relapse.html">Relapse</a></li>
       <li><a href="members.html">Members</a></li>
     </ul>
+    <span class="connection-pill"><span class="status-dot" aria-hidden="true"></span>Demo connected</span>
   </nav>
   <main class="wrap">
     <a class="btn" href="index.html">&larr; Back to Home</a>
     <h1 class="reveal"><span class="grad">Features</span></h1>
     <p class="lead">Interactive demonstration of how the smart extension works.</p>
-    <p class="banner">SIMULATION / DEMO: sample data only. Not connected to the ESP32 and does not control real hardware.</p>
-    <section class="card reveal">
-      <h2>Live Monitoring <small class="tag">SIMULATION</small></h2>
-      <div class="readouts">
-        <div class="reading">
+    <section class="safety-banner safe reveal" aria-label="Safety status">
+      <span class="safety-icon" aria-hidden="true">✓</span>
+      <div><p class="eyebrow">SAFETY STATUS</p><h2>All systems safe</h2><p>Current sample load is comfortably below the 10 A protection limit.</p></div>
+      <strong>0.5 A / 10 A</strong>
+    </section>
+    <p class="banner">DEMO MODE: sample data only. Not connected to the ESP32 and does not control real hardware.</p>
+    <section class="card demo-card reveal">
+      <div class="section-heading"><div><p class="eyebrow">DEVICE MONITORING</p><h2>Live readings</h2></div><span class="tag">SIMULATION</span></div>
+      <div class="readouts metrics-grid">
+        <div class="reading metric-card">
           <span class="lab">Voltage</span>
           <strong><span id="rv">0</span> V</strong>
         </div>
-        <div class="reading">
+        <div class="reading metric-card">
           <span class="lab">Current</span>
           <strong><span id="ra">0</span> A</strong>
         </div>
-        <div class="reading">
+        <div class="reading metric-card">
           <span class="lab">Power</span>
           <strong><span id="rp">0</span> W</strong>
         </div>
-        <div class="reading">
+        <div class="reading metric-card">
           <span class="lab">Energy</span>
           <strong><span id="re">0</span> kWh</strong>
         </div>
@@ -60,7 +66,7 @@
     </section>
     <section class="card reveal">
       <h2>Outlet Control <small class="tag">DEMO</small></h2>
-      <div class="grid">
+      <div class="grid outlet-grid">
         <div class="card ocard" data-i="0">
           <span class="led"></span>
           <h3>Outlet 1 &ndash; Lamp</h3>
@@ -181,8 +187,8 @@
         </div>
       </details>
     </section>
-    <section class="card reveal">
-      <h2>Overload Protection <small class="tag">SIMULATION</small></h2>
+    <section class="card demo-card safety-demo reveal">
+      <div class="section-heading"><div><p class="eyebrow">PROTECTION</p><h2>Overload Protection</h2></div><span class="tag">SIMULATION</span></div>
       <svg id="fusesvg" viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power input, protection fuse and output">
         <rect x="10" y="48" width="44" height="34" rx="6" fill="#1b4a6b" stroke="#19e3ff"/>
         <text x="32" y="100" text-anchor="middle" fill="#9bb8c9" font-size="10">Power input</text>
@@ -208,10 +214,10 @@
         <text x="318" y="100" text-anchor="middle" fill="#9bb8c9" font-size="10">Output</text>
       </svg>
       <div class="readouts">
-        <div class="reading"><span class="lab">Current (sample)</span><strong><span id="oa">2.0</span> A</strong></div>
-        <div class="reading"><span class="lab">Limit</span><strong>10.0 A</strong></div>
-        <div class="reading"><span class="lab">Temperature (sample)</span><strong><span id="ot">30</span> &deg;C</strong></div>
-        <div class="reading"><span class="lab">Load</span><strong><span id="opct">20</span> %</strong></div>
+        <div class="reading metric-card"><span class="lab">Current (sample)</span><strong><span id="oa">2.0</span> A</strong></div>
+        <div class="reading metric-card"><span class="lab">Limit</span><strong>10.0 A</strong></div>
+        <div class="reading metric-card"><span class="lab">Temperature (sample)</span><strong><span id="ot">30</span> &deg;C</strong></div>
+        <div class="reading metric-card"><span class="lab">Load</span><strong><span id="opct">20</span> %</strong></div>
       </div>
       <div class="gauge"><div id="gfill" class="gfill"></div></div>
       <p class="status" id="ostatbox">System Status: <strong id="ostat">Normal</strong></p>

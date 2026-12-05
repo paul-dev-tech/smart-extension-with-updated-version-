@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="nav">
-    <a class="brand" href="index.html">ELECTROTECH</a>
+  <nav class="nav topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span><span>ELECTROTECH</span></a>
     <ul>
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="background.html">Background</a></li>
@@ -21,11 +21,13 @@
       <li><a href="relapse.html">Relapse</a></li>
       <li><a href="members.html">Members</a></li>
     </ul>
+    <span class="connection-pill"><span class="status-dot" aria-hidden="true"></span>Demo connected</span>
   </nav>
   <main class="wrap">
     <section class="hero reveal">
       <div>
         <span class="badge">UNDERGRADUATE RESEARCH &middot; ELECTRONICS</span>
+        <p class="eyebrow">SMART POWER MONITOR</p>
         <h1>Smarter Power.<br><span class="grad">Better Control.</span></h1>
         <h2>Automated Multi-Outlet Smart Power Extension Using ESP32 with Scheduling and Energy Usage Monitoring</h2>
         <p class="lead">A smart power extension that uses an ESP32 to control multiple outlets, set time-based schedules, and monitor energy usage for a safer and more efficient use of electricity.</p>
@@ -78,40 +80,45 @@
         </svg>
       </div>
     </section>
+    <section class="safety-banner safe reveal" aria-label="Safety status">
+      <span class="safety-icon" aria-hidden="true">✓</span>
+      <div><p class="eyebrow">SAFETY STATUS</p><h2>All systems safe</h2><p>Current sample load is comfortably below the 10 A protection limit.</p></div>
+      <strong>0.5 A / 10 A</strong>
+    </section>
     <section class="grid reveal">
-      <div class="card">
+      <div class="card feature-card">
         <h3>Remote Control</h3>
         <p>Turn each outlet ON or OFF (website demo).</p>
       </div>
-      <div class="card">
+      <div class="card feature-card">
         <h3>Scheduling</h3>
         <p>Set time-based operation for appliances.</p>
       </div>
-      <div class="card">
+      <div class="card feature-card">
         <h3>Energy Monitoring</h3>
         <p>View voltage, current, power and energy.</p>
       </div>
-      <div class="card">
+      <div class="card feature-card">
         <h3>Overload Protection</h3>
         <p>Outlets turn OFF above the set limit.</p>
       </div>
     </section>
-    <section class="card reveal">
-      <h2>Live Monitoring (Simulation)</h2>
-      <div class="readouts">
-        <div class="reading">
+    <section class="card demo-card reveal">
+      <div class="section-heading"><div><p class="eyebrow">DEVICE MONITORING</p><h2>Live readings</h2></div><span class="tag">SIMULATION</span></div>
+      <div class="readouts metrics-grid">
+        <div class="reading metric-card">
           <span class="lab">Voltage</span>
           <strong><span id="rv">0</span> V</strong>
         </div>
-        <div class="reading">
+        <div class="reading metric-card">
           <span class="lab">Current</span>
           <strong><span id="ra">0</span> A</strong>
         </div>
-        <div class="reading">
+        <div class="reading metric-card">
           <span class="lab">Power</span>
           <strong><span id="rp">0</span> W</strong>
         </div>
-        <div class="reading">
+        <div class="reading metric-card">
           <span class="lab">Energy</span>
           <strong><span id="re">0</span> kWh</strong>
         </div>
