@@ -1679,3 +1679,95 @@ body::before {
 .protection-panel .gfill { width:20%; }
 .flow-particle-old { fill:#ffd23f; filter:drop-shadow(0 0 4px #ffd23f); }
 @media (max-width:900px) { .protection-layout { grid-template-columns:1fr; } }
+
+
+/* Feature icon sizing fix: keep inline SVGs from using their browser default 300x150 size. */
+.section-icon {
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 auto;
+  width:34px;
+  height:34px;
+  border:1px solid currentColor;
+  border-radius:10px;
+  background:rgba(51,216,235,.09);
+  line-height:1;
+  vertical-align:middle;
+}
+.section-icon svg {
+  display:block;
+  width:20px;
+  height:20px;
+  max-width:100%;
+  max-height:100%;
+}
+.section-icon.green {
+  color:#48d597;
+  background:rgba(72,213,151,.1);
+}
+.section-icon.cyan {
+  color:#33d8eb;
+  background:rgba(51,216,235,.1);
+}
+.section-icon.blue {
+  color:#75a9ff;
+  background:rgba(117,169,255,.1);
+}
+.section-icon.amber {
+  color:#f6c85f;
+  background:rgba(246,200,95,.1);
+}
+.section-icon.red {
+  color:#ff7180;
+  background:rgba(255,113,128,.1);
+}
+.icon-title {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.icon-title .section-icon {
+  width:30px;
+  height:30px;
+  border-radius:9px;
+}
+.icon-title .section-icon svg {
+  width:18px;
+  height:18px;
+}
+.icon-label {
+  display:inline-flex!important;
+  align-items:center;
+  gap:6px;
+}
+.section-icon.mini {
+  width:17px;
+  height:17px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+}
+.section-icon.mini svg {
+  width:15px;
+  height:15px;
+}
+.safety-banner > div > .section-icon {
+  width:42px;
+  height:42px;
+  margin-bottom:10px;
+  border-radius:12px;
+}
+.safety-banner > div > .section-icon svg {
+  width:26px;
+  height:26px;
+}
+@media (max-width:520px) {
+  .icon-title {
+    gap:7px;
+  }
+  .icon-title .section-icon {
+    width:28px;
+    height:28px;
+  }
+}
