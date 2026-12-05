@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | ElectroTech Research Group</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cyber-redesign.css">
 </head>
 <body>
   <nav class="nav topbar">
@@ -21,7 +22,7 @@
       <li><a href="relapse.html">Relapse</a></li>
       <li><a href="members.html">Members</a></li>
     </ul>
-    <span class="connection-pill"><span class="status-dot" aria-hidden="true"></span>Demo connected</span>
+    <span class="connection-pill"><span class="status-dot" aria-hidden="true"></span>Demo Mode</span>
   </nav>
   <main class="wrap">
     <section class="hero reveal">
@@ -35,50 +36,26 @@
         <a class="btn" href="members.html">Meet the Researchers</a>
       </div>
       <div class="strip">
-        <svg id="hero-strip" class="float" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a four-outlet smart power extension">
-          <rect x="8" y="120" width="50" height="30" rx="6" fill="#1b4a6b" stroke="#19e3ff"/>
-          <rect x="100" y="60" width="300" height="180" rx="20" fill="#0e2c42" stroke="#19e3ff" stroke-width="2"/>
-          <rect x="120" y="68" width="170" height="24" rx="6" fill="#06141f" stroke="#2f7bff"/>
-          <text x="130" y="85" fill="#19e3ff" font-size="12">Smart Extension &middot; sample</text>
-          <circle cx="365" cy="92" r="14" fill="#06141f" stroke="#19e3ff" stroke-width="2"/>
-          <path class="flow" data-i="0" d="M58 135 H100 V228 H147 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
-          <g class="outlet" data-i="0" style="--c:#22e07a">
-            <circle class="led" cx="147" cy="110" r="10"/>
-            <rect x="142" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
-            <rect class="face" x="116" y="130" width="62" height="80" rx="10"/>
-            <rect x="132" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <rect x="156" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <text x="147" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">1</text>
-          </g>
-          <path class="flow" data-i="1" d="M58 135 H100 V228 H219 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
-          <g class="outlet" data-i="1" style="--c:#2f7bff">
-            <circle class="led" cx="219" cy="110" r="10"/>
-            <rect x="214" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
-            <rect class="face" x="188" y="130" width="62" height="80" rx="10"/>
-            <rect x="204" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <rect x="228" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <text x="219" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">2</text>
-          </g>
-          <path class="flow" data-i="2" d="M58 135 H100 V228 H291 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
-          <g class="outlet" data-i="2" style="--c:#ffd23f">
-            <circle class="led" cx="291" cy="110" r="10"/>
-            <rect x="286" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
-            <rect class="face" x="260" y="130" width="62" height="80" rx="10"/>
-            <rect x="276" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <rect x="300" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <text x="291" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">3</text>
-          </g>
-          <path class="flow" data-i="3" d="M58 135 H100 V228 H363 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
-          <g class="outlet" data-i="3" style="--c:#ff4d5e">
-            <circle class="led" cx="363" cy="110" r="10"/>
-            <rect x="358" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
-            <rect class="face" x="332" y="130" width="62" height="80" rx="10"/>
-            <rect x="348" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <rect x="372" y="152" width="6" height="18" rx="2" fill="#06141f"/>
-            <text x="363" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">4</text>
-          </g>
-        </svg>
+        <canvas id="extension-3d" aria-label="Interactive 3D four-outlet smart extension. Drag to rotate and click an outlet to toggle its simulated state."></canvas>
+        <div id="model-fallback" hidden role="status">3D preview unavailable. Use the outlet controls below.</div>
+        <div class="hero-model-controls" aria-label="Simulated extension controls">
+          <button type="button" data-model-outlet="0" aria-pressed="true">Outlet 1 · ON</button>
+          <button type="button" data-model-outlet="1" aria-pressed="false">Outlet 2 · OFF</button>
+          <button type="button" data-model-outlet="2" aria-pressed="true">Outlet 3 · ON</button>
+          <button type="button" data-model-outlet="3" aria-pressed="false">Outlet 4 · OFF</button>
+          <button type="button" id="model-master">Master Power</button>
+          <button type="button" id="model-overload" class="overload-demo">Simulate Overload</button>
+          <button type="button" id="model-reset">Reset Demo</button>
+          <p class="model-note" id="model-status" aria-live="polite">DEMO · SIMULATED OUTLET STATES · Drag model to rotate</p>
+        </div>
       </div>
+    </section>
+    <section class="hero-status" aria-label="System status demonstration">
+      <div><span>System status · DEMO</span><strong>Simulation</strong></div>
+      <div><span>Wi-Fi</span><strong>Simulated</strong></div>
+      <div><span>ESP32</span><strong>Not connected</strong></div>
+      <div><span>Relays</span><strong id="relay-count">2/4 ON</strong></div>
+      <div><span>Total load · sample</span><strong id="hero-power">187.4 W</strong></div>
     </section>
     <section class="safety-banner safe reveal" aria-label="Safety status">
       <span class="safety-icon" aria-hidden="true">✓</span>
@@ -199,5 +176,6 @@
   <audio id="bgm" preload="metadata"></audio>
   <script src="js/tracks.js"></script>
   <script src="js/script.js"></script>
+  <script type="module" src="js/smart-extension-3d.js"></script>
 </body>
 </html>
