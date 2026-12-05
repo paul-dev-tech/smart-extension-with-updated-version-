@@ -370,10 +370,12 @@ if (audio && tracks.length) {
       }
       await audio.play();
     } catch (err) {
-      $('#mnote').textContent = 'Tap Music to start';
+      $('#mnote').textContent = 'Playback was blocked. Press Play to start audio.';
+      if ($('#music-status')) { $('#music-status').textContent = 'TAP PLAY TO START'; $('#music-status').className = 'music-ready'; }
       return;
     }
     $('#mnote').textContent = '';
+    if ($('#music-status')) { $('#music-status').textContent = 'NOW PLAYING'; $('#music-status').className = 'music-ready playing'; }
     label();
     cancelAnimationFrame(raf);
     draw();
@@ -382,6 +384,7 @@ if (audio && tracks.length) {
     audio.pause();
     cancelAnimationFrame(raf);
     player.style.setProperty('--b', '0');
+    if ($('#music-status')) { $('#music-status').textContent = 'PAUSED'; $('#music-status').className = 'music-ready'; }
     label();
     save();
   };
@@ -422,7 +425,8 @@ if (audio && tracks.length) {
     }
   });
   audio.addEventListener('error', () => {
-    $('#mnote').textContent = 'Song file not found';
+    $('#mnote').textContent = 'Unable to load this audio file. Check the track file path.';
+    if ($('#music-status')) { $('#music-status').textContent = 'AUDIO FILE ERROR'; $('#music-status').className = 'music-ready error'; }
   });
   $('#mbtn').addEventListener('click', () => (audio.paused ? play() : pause()));
   $('#mprev').addEventListener('click', () => choose(idx - 1, true));
@@ -489,7 +493,6 @@ if (audio && tracks.length) {
   window.addEventListener('pagehide', save);
   loadLyrics();
   label();
-  if (store.on) {
-    play();
-  }
+  if ($('#music-status')) { $('#music-status').textContent = 'READY TO PLAY'; }
+  // Do not autoplay on page load: browsers may block it and visitors should control playback.
 }
