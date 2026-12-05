@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | ElectroTech Research Group</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">ELECTROTECH</a>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="problem.html">Problem</a></li>
+      <li><a href="benefits.html">Benefits</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="relapse.html">Relapse</a></li>
+      <li><a href="members.html">Members</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <section class="hero reveal">
+      <div>
+        <span class="badge">UNDERGRADUATE RESEARCH &middot; ELECTRONICS</span>
+        <h1>Smarter Power.<br><span class="grad">Better Control.</span></h1>
+        <h2>Automated Multi-Outlet Smart Power Extension Using ESP32 with Scheduling and Energy Usage Monitoring</h2>
+        <p class="lead">A smart power extension that uses an ESP32 to control multiple outlets, set time-based schedules, and monitor energy usage for a safer and more efficient use of electricity.</p>
+        <a class="btn main" href="background.html">Explore the Study</a>
+        <a class="btn" href="members.html">Meet the Researchers</a>
+      </div>
+      <div class="strip">
+        <svg id="hero-strip" class="float" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a four-outlet smart power extension">
+          <rect x="8" y="120" width="50" height="30" rx="6" fill="#1b4a6b" stroke="#19e3ff"/>
+          <rect x="100" y="60" width="300" height="180" rx="20" fill="#0e2c42" stroke="#19e3ff" stroke-width="2"/>
+          <rect x="120" y="68" width="170" height="24" rx="6" fill="#06141f" stroke="#2f7bff"/>
+          <text x="130" y="85" fill="#19e3ff" font-size="12">Smart Extension &middot; sample</text>
+          <circle cx="365" cy="92" r="14" fill="#06141f" stroke="#19e3ff" stroke-width="2"/>
+          <path class="flow" data-i="0" d="M58 135 H100 V228 H147 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
+          <g class="outlet" data-i="0" style="--c:#22e07a">
+            <circle class="led" cx="147" cy="110" r="10"/>
+            <rect x="142" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
+            <rect class="face" x="116" y="130" width="62" height="80" rx="10"/>
+            <rect x="132" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <rect x="156" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <text x="147" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">1</text>
+          </g>
+          <path class="flow" data-i="1" d="M58 135 H100 V228 H219 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
+          <g class="outlet" data-i="1" style="--c:#2f7bff">
+            <circle class="led" cx="219" cy="110" r="10"/>
+            <rect x="214" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
+            <rect class="face" x="188" y="130" width="62" height="80" rx="10"/>
+            <rect x="204" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <rect x="228" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <text x="219" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">2</text>
+          </g>
+          <path class="flow" data-i="2" d="M58 135 H100 V228 H291 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
+          <g class="outlet" data-i="2" style="--c:#ffd23f">
+            <circle class="led" cx="291" cy="110" r="10"/>
+            <rect x="286" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
+            <rect class="face" x="260" y="130" width="62" height="80" rx="10"/>
+            <rect x="276" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <rect x="300" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <text x="291" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">3</text>
+          </g>
+          <path class="flow" data-i="3" d="M58 135 H100 V228 H363 V210" fill="none" stroke="#19e3ff" stroke-width="2"/>
+          <g class="outlet" data-i="3" style="--c:#ff4d5e">
+            <circle class="led" cx="363" cy="110" r="10"/>
+            <rect x="358" y="119" width="10" height="7" rx="2" fill="#6b7f8c"/>
+            <rect class="face" x="332" y="130" width="62" height="80" rx="10"/>
+            <rect x="348" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <rect x="372" y="152" width="6" height="18" rx="2" fill="#06141f"/>
+            <text x="363" y="192" text-anchor="middle" fill="#9bb8c9" font-size="11">4</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="grid reveal">
+      <div class="card">
+        <h3>Remote Control</h3>
+        <p>Turn each outlet ON or OFF (website demo).</p>
+      </div>
+      <div class="card">
+        <h3>Scheduling</h3>
+        <p>Set time-based operation for appliances.</p>
+      </div>
+      <div class="card">
+        <h3>Energy Monitoring</h3>
+        <p>View voltage, current, power and energy.</p>
+      </div>
+      <div class="card">
+        <h3>Overload Protection</h3>
+        <p>Outlets turn OFF above the set limit.</p>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>Live Monitoring (Simulation)</h2>
+      <div class="readouts">
+        <div class="reading">
+          <span class="lab">Voltage</span>
+          <strong><span id="rv">0</span> V</strong>
+        </div>
+        <div class="reading">
+          <span class="lab">Current</span>
+          <strong><span id="ra">0</span> A</strong>
+        </div>
+        <div class="reading">
+          <span class="lab">Power</span>
+          <strong><span id="rp">0</span> W</strong>
+        </div>
+        <div class="reading">
+          <span class="lab">Energy</span>
+          <strong><span id="re">0</span> kWh</strong>
+        </div>
+      </div>
+      <p class="banner">Sample / simulated data. Not measured from the ESP32.</p>
+      <a class="btn" href="features.html">Try all the demonstrations &rarr;</a>
+    </section>
+    <h2 class="reveal">Research Navigation</h2>
+    <section class="grid">
+      <a class="card reveal" href="background.html">
+        <h3>Background of the Study</h3>
+        <p>The context and need for the development of the project.</p>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="card reveal" href="problem.html">
+        <h3>Statement of the Problem</h3>
+        <p>The specific problems the study aims to address.</p>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="card reveal" href="benefits.html">
+        <h3>Benefits of the Study</h3>
+        <p>Who benefits from the study, and how.</p>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="card reveal" href="literature.html">
+        <h3>Review of Related Literature</h3>
+        <p>Existing studies and information related to the project.</p>
+        <span>Read more &rarr;</span>
+      </a>
+      <a class="card reveal" href="framework.html">
+        <h3>Theoretical Framework</h3>
+        <p>The concepts and model that guide the development of the study.</p>
+        <span>Read more &rarr;</span>
+      </a>
+    </section>
+    <section class="reveal">
+      <h2>Research Team</h2>
+      <p class="lead">Bachelor of Industrial Technology, Major in Electronics, Marikina Polytechnic College</p>
+      <div class="team">
+        <a class="member" href="members.html#lloyd">
+          <span class="avatar">L</span>
+          <span>Lloyd Alen A. Arevalo</span>
+        </a>
+        <a class="member" href="members.html#jhon">
+          <span class="avatar">J</span>
+          <span>Jhon Paul Arquilos</span>
+        </a>
+        <a class="member" href="members.html#bryant">
+          <span class="avatar">B</span>
+          <span>Bryant N. Barcela</span>
+        </a>
+        <a class="member" href="members.html#trixie">
+          <span class="avatar">T</span>
+          <span>Trixie P. Bolito</span>
+        </a>
+        <a class="member" href="members.html#gabriel">
+          <span class="avatar">G</span>
+          <span>Gabriel Borbon</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>ElectroTech Research Group &middot; Marikina Polytechnic College &middot; BIT Electronics &middot; 2026</p>
+    <p class="note">Readings, schedules and overload tests on this website are sample data for demonstration. The site is not connected to the ESP32 and does not measure or control real hardware.</p>
+  </footer>
+  <div class="player" id="player">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+    <button id="mprev" type="button" class="pbtn" aria-label="Previous song">&#9198;</button>
+    <button id="mbtn" type="button" aria-pressed="false">&#9835; Music OFF</button>
+    <button id="mnext" type="button" class="pbtn" aria-label="Next song">&#9197;</button>
+    <span id="mtitle" class="mtitle"></span>
+    <canvas id="viz" width="100" height="32" aria-hidden="true"></canvas>
+    <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+    <span id="mnote" class="note"></span>
+  </div>
+  <audio id="bgm" preload="metadata"></audio>
+  <script src="js/tracks.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

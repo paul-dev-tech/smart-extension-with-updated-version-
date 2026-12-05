@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benefits | ElectroTech Research Group</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">ELECTROTECH</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="problem.html">Problem</a></li>
+      <li><a href="benefits.html" class="active">Benefits</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="relapse.html">Relapse</a></li>
+      <li><a href="members.html">Members</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+    <h1 class="reveal"><span class="grad">Benefits of the Study</span></h1>
+    <section class="grid">
+      <div class="card reveal">
+        <h3>Individual</h3>
+        <p>Students gain practical experience with the ESP32 and a smart power extension. Instructors get a model for encouraging student innovation. Technicians build skills in troubleshooting power and control circuits.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Community</h3>
+        <p>Household and office users can manage their devices easily, schedule appliances and reduce unnecessary electricity use. Marikina Polytechnic College can show the innovation of its students.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Environment</h3>
+        <p>Switching appliances off on schedule and showing real-time usage helps people cut wasted electricity.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Economy</h3>
+        <p>Less wasted energy means lower electric bills for households, schools and offices.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Future Researches</h3>
+        <p>Future researchers can build on this study and make their own experimental products that help fellow students cope with a changing society.</p>
+      </div>
+    </section>
+    <details class="reveal">
+      <summary>Read the full Significance of the Study</summary>
+      <p>The results of this study give importance to the benefits it could offer to the different people who are directly and indirectly involved in the research. They are as follows:</p>
+      <p>To the students, the output of this study will give them the benefits of performing multiple convenient practical activities and of developing their skills and knowledge using the ESP32 microcontroller and the smart power extension.</p>
+      <p>To the instructors, the output of this study will serve as a model for them to encourage their students in innovating new products through the use of ESP32 technology.</p>
+      <p>To the household and office users, the output of this study will help them manage their electrical devices in an easy way, schedule the power of their appliances, and reduce unnecessary electricity consumption.</p>
+      <p>To the electronics technicians, the output of this study will help them develop their skills and knowledge in troubleshooting and repairing power and control circuits to produce a good-quality product.</p>
+      <p>To the future researchers, the output of this study will help them in their quest for another research study in their field of specialization.</p>
+      <p>It will also guide them to make their own experimental products that help their fellow students cope with the changing society.</p>
+      <p>To the Marikina Polytechnic College (MPC), the output of this study, Automated Multi-Outlet Smart Power Extension Using ESP32 with Scheduling and Energy Usage Monitoring, may be used by the college to show that their students had the opportunity to develop and innovate products or research.</p>
+    </details>
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+  </main>
+  <footer class="footer">
+    <p>ElectroTech Research Group &middot; Marikina Polytechnic College &middot; BIT Electronics &middot; 2026</p>
+    <p class="note">Readings, schedules and overload tests on this website are sample data for demonstration. The site is not connected to the ESP32 and does not measure or control real hardware.</p>
+  </footer>
+  <div class="player" id="player">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+    <button id="mprev" type="button" class="pbtn" aria-label="Previous song">&#9198;</button>
+    <button id="mbtn" type="button" aria-pressed="false">&#9835; Music OFF</button>
+    <button id="mnext" type="button" class="pbtn" aria-label="Next song">&#9197;</button>
+    <span id="mtitle" class="mtitle"></span>
+    <canvas id="viz" width="100" height="32" aria-hidden="true"></canvas>
+    <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+    <span id="mnote" class="note"></span>
+  </div>
+  <audio id="bgm" preload="metadata"></audio>
+  <script src="js/tracks.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

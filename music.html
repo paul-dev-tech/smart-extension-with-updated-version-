@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music | ElectroTech Research Group</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">ELECTROTECH</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="problem.html">Problem</a></li>
+      <li><a href="benefits.html">Benefits</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="music.html" class="active">Music</a></li>
+      <li><a href="relapse.html">Relapse</a></li>
+      <li><a href="members.html">Members</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+    <h1 class="reveal"><span class="grad">Music</span></h1>
+    <p class="lead">Background music for the website. Pick a song, then press play.</p>
+    <section class="musicgrid reveal">
+      <div class="card mplayer">
+        <h2>Now Playing</h2>
+        <div class="mrow">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#0e2c42"/>
+            <rect x="8" y="43.0" width="5" height="14" rx="2" fill="#19e3ff"/>
+            <rect x="17" y="35.0" width="5" height="30" rx="2" fill="#19e3ff"/>
+            <rect x="26" y="23.0" width="5" height="54" rx="2" fill="#19e3ff"/>
+            <rect x="35" y="33.0" width="5" height="34" rx="2" fill="#19e3ff"/>
+            <rect x="44" y="15.0" width="5" height="70" rx="2" fill="#19e3ff"/>
+            <rect x="53" y="30.0" width="5" height="40" rx="2" fill="#19e3ff"/>
+            <rect x="62" y="22.0" width="5" height="56" rx="2" fill="#19e3ff"/>
+            <rect x="71" y="38.0" width="5" height="24" rx="2" fill="#19e3ff"/>
+            <rect x="80" y="31.0" width="5" height="38" rx="2" fill="#19e3ff"/>
+            <rect x="89" y="42.0" width="5" height="16" rx="2" fill="#19e3ff"/>
+          </svg>
+          <div><strong id="mp-title">Song</strong><p id="mp-artist" class="note"></p></div>
+        </div>
+        <input id="mp-seek" type="range" min="0" max="100" value="0" aria-label="Seek">
+        <div class="times"><span id="mp-cur">0:00</span><span id="mp-dur">0:00</span></div>
+        <div class="ctrls"><button id="mp-shuf" class="pbtn" aria-label="Shuffle" aria-pressed="false">&#128256;</button><button id="mp-prev" class="pbtn" aria-label="Previous">&#9198;</button>
+          <button id="mp-play" class="pbtn big" aria-label="Play or pause">&#9654;</button><button id="mp-next" class="pbtn" aria-label="Next">&#9197;</button><button id="mp-rep" class="pbtn" aria-label="Repeat" aria-pressed="false">&#128257;</button></div>
+        <label class="vol">Volume <input id="mp-vol" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+        <div id="mp-list" class="plist"></div>
+      </div>
+      <div class="card lyricbox">
+        <h2>Lyrics</h2>
+        <pre id="lyr" class="lyrics">Loading lyrics...</pre>
+        <canvas id="viz2" width="360" height="60" aria-hidden="true"></canvas>
+      </div>
+    </section>
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+  </main>
+  <footer class="footer">
+    <p>ElectroTech Research Group &middot; Marikina Polytechnic College &middot; BIT Electronics &middot; 2026</p>
+    <p class="note">Readings, schedules and overload tests on this website are sample data for demonstration. The site is not connected to the ESP32 and does not measure or control real hardware.</p>
+  </footer>
+  <div class="player" id="player">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+    <button id="mprev" type="button" class="pbtn" aria-label="Previous song">&#9198;</button>
+    <button id="mbtn" type="button" aria-pressed="false">&#9835; Music OFF</button>
+    <button id="mnext" type="button" class="pbtn" aria-label="Next song">&#9197;</button>
+    <span id="mtitle" class="mtitle"></span>
+    <canvas id="viz" width="100" height="32" aria-hidden="true"></canvas>
+    <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+    <span id="mnote" class="note"></span>
+  </div>
+  <audio id="bgm" preload="metadata"></audio>
+  <script src="js/tracks.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
