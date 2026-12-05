@@ -203,6 +203,7 @@ if ($('#runov')) {
     $('#oa').textContent = current.toFixed(1);
     $('#ot').textContent = Math.round(30 + (current - 2) * 7);
     $('#opct').textContent = pct;
+    if ($('#load-label')) $('#load-label').textContent = pct;
     $('#gfill').style.width = pct + '%';
     const box = $('#ostatbox');
     box.classList.toggle('warn', current >= limit * 0.6 && current < limit);
