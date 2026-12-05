@@ -1,0 +1,1 @@
+# smart-extension-with-updated-version-
