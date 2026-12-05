@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ElectroTech Smart Extension</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">E</span><div><p class="eyebrow">SMART POWER MONITOR</p><h1>ElectroTech</h1></div></div>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Demo connected</span>
+      </header>
+      <p id="status-message" class="status-message" role="status">Loading device state…</p>
+      <section class="safety-banner" aria-live="polite"><span class="safety-icon" aria-hidden="true">✓</span><div><h2 class="safety-title">All systems safe</h2><p class="safety-copy">Below the 10 A protection limit</p></div></section>
+      <section aria-labelledby="readings-heading"><div class="section-heading"><h2 id="readings-heading">Live readings</h2><span class="muted-label">SIMULATED</span></div><div class="readings-grid"><div class="reading-card"><span>Power</span><strong><span id="power">—</span><small> W</small></strong></div><div class="reading-card"><span>Voltage</span><strong><span id="voltage">—</span><small> V</small></strong></div><div class="reading-card"><span>Current</span><strong><span id="current">—</span><small> A</small></strong></div><div class="reading-card"><span>Energy</span><strong><span id="energy">—</span><small> kWh</small></strong></div></div></section>
+      <section aria-labelledby="outlets-heading"><div class="section-heading"><h2 id="outlets-heading">Outlet control</h2><span id="outlet-count" class="muted-label">—</span></div><div id="outlet-list" class="outlet-list" aria-live="polite"></div></section>
+      <footer class="popup-actions"><button id="open-dashboard" class="button button-primary" type="button">Open dashboard</button><button id="open-options" class="button button-secondary" type="button">Settings</button></footer>
+    </main>
+    <template id="outlet-template"><article class="outlet-card"><div class="outlet-info"><span class="outlet-led" aria-hidden="true"></span><div><h3 class="outlet-name"></h3><p class="outlet-load"></p></div></div><button class="toggle-button" type="button"></button></article></template>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

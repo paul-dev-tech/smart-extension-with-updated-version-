@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ElectroTech Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="ElectroTech dashboard home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>ElectroTech</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#schedules">Schedules</a>
+        <a href="#safety">Safety</a>
+        <a href="../research/index.html">Research</a>
+      </nav>
+      <a class="settings-link" href="../options/index.html">Settings</a>
+    </header>
+
+    <main id="dashboard" class="page-shell">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">SMART POWER MONITOR</p>
+          <h1>Good evening, ElectroTech</h1>
+          <p class="subtitle">Control your outlets and understand your energy use at a glance.</p>
+        </div>
+        <div class="connection-pill"><span class="status-dot"></span><span id="connection-label">Demo device connected</span></div>
+      </section>
+
+      <section id="safety" class="safety-banner safe" aria-live="polite">
+        <div class="safety-icon" aria-hidden="true">✓</div>
+        <div>
+          <p class="eyebrow">SAFETY STATUS</p>
+          <h2 id="safety-title">All systems safe</h2>
+          <p id="safety-message">Current load is comfortably below the 10 A protection limit.</p>
+        </div>
+        <strong id="safety-load">5.4 A / 10 A</strong>
+      </section>
+
+      <section class="metrics-grid" aria-label="Electrical readings">
+        <article class="metric-card featured"><span class="metric-label">Total power</span><strong><span id="power">—</span><small> W</small></strong><span class="metric-note">Current draw</span></article>
+        <article class="metric-card"><span class="metric-label">Voltage</span><strong><span id="voltage">—</span><small> V</small></strong><span class="metric-note">Line voltage</span></article>
+        <article class="metric-card"><span class="metric-label">Current</span><strong><span id="current">—</span><small> A</small></strong><span class="metric-note">Combined load</span></article>
+        <article class="metric-card"><span class="metric-label">Energy today</span><strong><span id="energy">—</span><small> kWh</small></strong><span class="metric-note">Simulated usage</span></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="main-column">
+          <div class="section-heading"><div><p class="eyebrow">DEVICE CONTROL</p><h2>Your outlets</h2></div><span id="outlet-count" class="muted-label">—</span></div>
+          <div id="outlet-grid" class="outlet-grid" aria-live="polite"></div>
+
+          <section class="usage-card" aria-labelledby="usage-title">
+            <div class="section-heading"><div><p class="eyebrow">ENERGY OVERVIEW</p><h2 id="usage-title">Usage this week</h2></div><span class="muted-label">Sample Wh</span></div>
+            <div class="chart" aria-label="Sample energy usage chart"><span style="height:48%"></span><span style="height:64%"></span><span style="height:52%"></span><span style="height:72%"></span><span style="height:86%"></span><span style="height:61%"></span><span style="height:68%"></span></div>
+            <div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section id="schedules" class="side-card"><div class="section-heading"><div><p class="eyebrow">AUTOMATION</p><h2>Schedules</h2></div><a class="text-link" href="#schedules">View all</a></div><div class="schedule-item"><span class="schedule-badge">01</span><div><strong>Outlet 1</strong><p>19:00 – 23:00</p></div><span class="on-badge">ON</span></div><div class="schedule-item"><span class="schedule-badge">02</span><div><strong>Outlet 2</strong><p>06:00 – 22:00</p></div><span class="on-badge">ON</span></div><button class="outline-button" type="button">+ Add schedule</button></section>
+          <section class="side-card"><p class="eyebrow">QUICK ACTIONS</p><h2>Explore the project</h2><div class="quick-actions"><a href="#safety">Run safety test <span>→</span></a><a href="../research/index.html">Read the research <span>→</span></a><a href="../options/index.html">Device settings <span>→</span></a></div></section>
+          <p class="demo-note"><strong>Demo mode</strong><br>Readings and outlet states are simulated for the research presentation. This dashboard is not connected to an ESP32.</p>
+        </aside>
+      </section>
+    </main>
+
+    <template id="outlet-template"><article class="outlet-card"><div class="outlet-card-top"><div class="outlet-title"><span class="outlet-led" aria-hidden="true"></span><div><h3 class="outlet-name"></h3><p class="outlet-load"></p></div></div><span class="state-badge"></span></div><div class="outlet-card-bottom"><span class="schedule-label">Manual control</span><button class="toggle-button" type="button"></button></div></article></template>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
