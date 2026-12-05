@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features | ElectroTech Research Group</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">ELECTROTECH</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="problem.html">Problem</a></li>
+      <li><a href="benefits.html">Benefits</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="features.html" class="active">Features</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="relapse.html">Relapse</a></li>
+      <li><a href="members.html">Members</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+    <h1 class="reveal"><span class="grad">Features</span></h1>
+    <p class="lead">Interactive demonstration of how the smart extension works.</p>
+    <p class="banner">SIMULATION / DEMO: sample data only. Not connected to the ESP32 and does not control real hardware.</p>
+    <section class="card reveal">
+      <h2>Live Monitoring <small class="tag">SIMULATION</small></h2>
+      <div class="readouts">
+        <div class="reading">
+          <span class="lab">Voltage</span>
+          <strong><span id="rv">0</span> V</strong>
+        </div>
+        <div class="reading">
+          <span class="lab">Current</span>
+          <strong><span id="ra">0</span> A</strong>
+        </div>
+        <div class="reading">
+          <span class="lab">Power</span>
+          <strong><span id="rp">0</span> W</strong>
+        </div>
+        <div class="reading">
+          <span class="lab">Energy</span>
+          <strong><span id="re">0</span> kWh</strong>
+        </div>
+      </div>
+      <h3>Energy Usage (Sample, Wh per day)</h3>
+      <div id="chart" class="chart"></div>
+      <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="ostrip"><strong>Outlet Status</strong>
+        <span class="schip" data-i="0">Outlet 1 <b class="st">OFF</b></span>
+        <span class="schip" data-i="1">Outlet 2 <b class="st">OFF</b></span>
+        <span class="schip" data-i="2">Outlet 3 <b class="st">OFF</b></span>
+        <span class="schip" data-i="3">Outlet 4 <b class="st">OFF</b></span>
+      </div>
+      <p class="note">Sample data for demonstration only. Not connected to ESP32 hardware.</p>
+    </section>
+    <section class="card reveal">
+      <h2>Outlet Control <small class="tag">DEMO</small></h2>
+      <div class="grid">
+        <div class="card ocard" data-i="0">
+          <span class="led"></span>
+          <h3>Outlet 1 &ndash; Lamp</h3>
+          <p>Status: <span class="stat">OFF</span></p>
+          <button class="tbtn" data-i="0" aria-pressed="false">Turn ON</button>
+        </div>
+        <div class="card ocard" data-i="1">
+          <span class="led"></span>
+          <h3>Outlet 2 &ndash; Fan</h3>
+          <p>Status: <span class="stat">OFF</span></p>
+          <button class="tbtn" data-i="1" aria-pressed="false">Turn ON</button>
+        </div>
+        <div class="card ocard" data-i="2">
+          <span class="led"></span>
+          <h3>Outlet 3 &ndash; Charger</h3>
+          <p>Status: <span class="stat">OFF</span></p>
+          <button class="tbtn" data-i="2" aria-pressed="false">Turn ON</button>
+        </div>
+        <div class="card ocard" data-i="3">
+          <span class="led"></span>
+          <h3>Outlet 4 &ndash; Laptop</h3>
+          <p>Status: <span class="stat">OFF</span></p>
+          <button class="tbtn" data-i="3" aria-pressed="false">Turn ON</button>
+        </div>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2>Smart Extension: Power Flow <small class="tag">SIMULATION</small></h2>
+      <p class="note">Power travels from the AC input to each outlet. An outlet that is ON shows moving yellow pulses. An outlet that is OFF is dim.</p>
+      <svg class="pf" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power flow from AC input to four outlets">
+        <rect x="10" y="80" width="90" height="60" rx="12" fill="#0e2c42" stroke="#19e3ff"/>
+        <text x="55" y="106" text-anchor="middle" fill="#19e3ff" font-size="13">AC Input</text>
+        <text x="55" y="124" text-anchor="middle" fill="#9bb8c9" font-size="11">220 V sample</text>
+        <path d="M100 110 H170" class="mainwire" fill="none" stroke-width="3"/>
+        <rect x="170" y="25" width="450" height="170" rx="26" fill="#0b2a3d" stroke="#19e3ff" stroke-width="2"/>
+        <text x="190" y="48" fill="#19e3ff" font-size="13">Smart Extension (DEMO)</text>
+        <path d="M170 110 V175 H235 V135" class="pwire" data-i="0" fill="none" stroke-width="3"/>
+        <g class="pnode" data-i="0">
+          <circle class="pbulb" cx="235" cy="70" r="8"/>
+          <rect class="pbox" x="203" y="82" width="64" height="52" rx="10"/>
+          <text x="235" y="114" text-anchor="middle" fill="#e6f6ff" font-size="16">1</text>
+        </g>
+        <path d="M170 110 V175 H340 V135" class="pwire" data-i="1" fill="none" stroke-width="3"/>
+        <g class="pnode" data-i="1">
+          <circle class="pbulb" cx="340" cy="70" r="8"/>
+          <rect class="pbox" x="308" y="82" width="64" height="52" rx="10"/>
+          <text x="340" y="114" text-anchor="middle" fill="#e6f6ff" font-size="16">2</text>
+        </g>
+        <path d="M170 110 V175 H445 V135" class="pwire" data-i="2" fill="none" stroke-width="3"/>
+        <g class="pnode" data-i="2">
+          <circle class="pbulb" cx="445" cy="70" r="8"/>
+          <rect class="pbox" x="413" y="82" width="64" height="52" rx="10"/>
+          <text x="445" y="114" text-anchor="middle" fill="#e6f6ff" font-size="16">3</text>
+        </g>
+        <path d="M170 110 V175 H550 V135" class="pwire" data-i="3" fill="none" stroke-width="3"/>
+        <g class="pnode" data-i="3">
+          <circle class="pbulb" cx="550" cy="70" r="8"/>
+          <rect class="pbox" x="518" y="82" width="64" height="52" rx="10"/>
+          <text x="550" y="114" text-anchor="middle" fill="#e6f6ff" font-size="16">4</text>
+        </g>
+      </svg>
+    </section>
+    <section class="card reveal">
+      <h2>Scheduling <small class="tag">DEMO</small></h2>
+      <p>Sample clock: <strong id="clk">18:50</strong> <span class="note">(a full day passes in about one minute)</span></p>
+      <div class="ctrl"><button id="sp" class="tbtn">Pause</button> <label class="note">Set sample time <input id="sset" type="range" min="0" max="1439" value="1130"></label></div>
+      <p class="note">Click a schedule to edit its ON and OFF times. The bulb lights when the clock is inside the schedule.</p>
+      <details class="srow" data-k="0">
+        <summary>
+          <span class="sbulb"></span>
+          <span class="sname">Outlet 1 &middot; Lamp &middot; <span class="stxt"></span></span>
+          <span class="chip">OFF</span>
+          <span class="track"><span class="mk"></span></span>
+        </summary>
+        <div class="edit">
+          <label>ON time <input type="time" class="t-on"></label>
+          <label>OFF time <input type="time" class="t-off"></label>
+          <label><input type="checkbox" class="s-en"> Active</label>
+        </div>
+      </details>
+      <details class="srow" data-k="1">
+        <summary>
+          <span class="sbulb"></span>
+          <span class="sname">Outlet 2 &middot; Fan &middot; <span class="stxt"></span></span>
+          <span class="chip">OFF</span>
+          <span class="track"><span class="mk"></span></span>
+        </summary>
+        <div class="edit">
+          <label>ON time <input type="time" class="t-on"></label>
+          <label>OFF time <input type="time" class="t-off"></label>
+          <label><input type="checkbox" class="s-en"> Active</label>
+        </div>
+      </details>
+      <details class="srow" data-k="2">
+        <summary>
+          <span class="sbulb"></span>
+          <span class="sname">Outlet 3 &middot; Charger &middot; <span class="stxt"></span></span>
+          <span class="chip">OFF</span>
+          <span class="track"><span class="mk"></span></span>
+        </summary>
+        <div class="edit">
+          <label>ON time <input type="time" class="t-on"></label>
+          <label>OFF time <input type="time" class="t-off"></label>
+          <label><input type="checkbox" class="s-en"> Active</label>
+        </div>
+      </details>
+      <details class="srow" data-k="3">
+        <summary>
+          <span class="sbulb"></span>
+          <span class="sname">Outlet 4 &middot; Laptop &middot; <span class="stxt"></span></span>
+          <span class="chip">OFF</span>
+          <span class="track"><span class="mk"></span></span>
+        </summary>
+        <div class="edit">
+          <label>ON time <input type="time" class="t-on"></label>
+          <label>OFF time <input type="time" class="t-off"></label>
+          <label><input type="checkbox" class="s-en"> Active</label>
+        </div>
+      </details>
+    </section>
+    <section class="card reveal">
+      <h2>Overload Protection <small class="tag">SIMULATION</small></h2>
+      <svg id="fusesvg" viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power input, protection fuse and output">
+        <rect x="10" y="48" width="44" height="34" rx="6" fill="#1b4a6b" stroke="#19e3ff"/>
+        <text x="32" y="100" text-anchor="middle" fill="#9bb8c9" font-size="10">Power input</text>
+        <path d="M54 65 H125 M215 65 H290" stroke="#19e3ff" stroke-width="3" fill="none"/>
+        <g class="fuse-g">
+          <rect x="125" y="48" width="90" height="34" rx="10" fill="#0b2a3d" stroke="#19e3ff" stroke-width="2"/>
+          <path id="fil" d="M135 65 H205" stroke-width="3" fill="none"/>
+          <path id="crack" d="M135 65 L160 58 L168 72 L178 60 M190 66 L205 65" stroke="#ff4d5e" stroke-width="3" fill="none"/>
+        </g>
+        <text x="170" y="100" text-anchor="middle" fill="#9bb8c9" font-size="10">Protection (fuse)</text>
+        <circle class="flash" cx="170" cy="65" r="40" fill="#ffd23f"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:-50px;--dy:-40px"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:-30px;--dy:-50px"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:0px;--dy:-56px"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:30px;--dy:-50px"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:50px;--dy:-40px"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:-56px;--dy:0px"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:56px;--dy:0px"/>
+        <circle class="spark" cx="170" cy="65" r="3" fill="#ffd23f" style="--dx:0px;--dy:50px"/>
+        <circle class="smoke" cx="160" cy="50" r="12" fill="#6b7f8c"/>
+        <circle class="smoke s2" cx="182" cy="46" r="10" fill="#6b7f8c"/>
+        <rect x="290" y="45" width="56" height="40" rx="10" fill="#1b4a6b" stroke="#19e3ff"/>
+        <text x="318" y="100" text-anchor="middle" fill="#9bb8c9" font-size="10">Output</text>
+      </svg>
+      <div class="readouts">
+        <div class="reading"><span class="lab">Current (sample)</span><strong><span id="oa">2.0</span> A</strong></div>
+        <div class="reading"><span class="lab">Limit</span><strong>10.0 A</strong></div>
+        <div class="reading"><span class="lab">Temperature (sample)</span><strong><span id="ot">30</span> &deg;C</strong></div>
+        <div class="reading"><span class="lab">Load</span><strong><span id="opct">20</span> %</strong></div>
+      </div>
+      <div class="gauge"><div id="gfill" class="gfill"></div></div>
+      <p class="status" id="ostatbox">System Status: <strong id="ostat">Normal</strong></p>
+      <p id="alertbox" class="alertbox" role="alert" hidden>OVERLOAD &ndash; Overload Detected, Outlet Turned OFF.</p>
+      <button id="runov" class="btn">Simulate increased current</button>
+      <button id="resetov" class="btn">Reset</button>
+    </section>
+    <section class="card reveal">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div><strong>1. Power Input</strong><p class="note">Receives AC power (220 V).</p></div>
+        <span class="arrow">&rarr;</span>
+        <div><strong>2. Smart Control</strong><p class="note">Monitors current, temperature and outlet status.</p></div>
+        <span class="arrow">&rarr;</span>
+        <div><strong>3. Power to Outlets</strong><p class="note">Distributes power to each outlet and turns it OFF if overload is detected.</p></div>
+      </div>
+    </section>
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+  </main>
+  <footer class="footer">
+    <p>ElectroTech Research Group &middot; Marikina Polytechnic College &middot; BIT Electronics &middot; 2026</p>
+    <p class="note">Readings, schedules and overload tests on this website are sample data for demonstration. The site is not connected to the ESP32 and does not measure or control real hardware.</p>
+  </footer>
+  <div class="player" id="player">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+    <button id="mprev" type="button" class="pbtn" aria-label="Previous song">&#9198;</button>
+    <button id="mbtn" type="button" aria-pressed="false">&#9835; Music OFF</button>
+    <button id="mnext" type="button" class="pbtn" aria-label="Next song">&#9197;</button>
+    <span id="mtitle" class="mtitle"></span>
+    <canvas id="viz" width="100" height="32" aria-hidden="true"></canvas>
+    <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+    <span id="mnote" class="note"></span>
+  </div>
+  <audio id="bgm" preload="metadata"></audio>
+  <script src="js/tracks.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
