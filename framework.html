@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theoretical Framework | ElectroTech Research Group</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">ELECTROTECH</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="problem.html">Problem</a></li>
+      <li><a href="benefits.html">Benefits</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="framework.html" class="active">Framework</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="relapse.html">Relapse</a></li>
+      <li><a href="members.html">Members</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+    <section class="reveal">
+      <h1><span class="grad">Theoretical Framework</span></h1>
+      <p class="lead">The study follows the Input-Process-Output model. The input is the hardware, software and other requirements. The process covers identifying requirements, designing the circuit, programming the ESP32, assembling the hardware and testing. The output is the developed smart power extension and its evaluation.</p>
+    </section>
+    <details class="reveal">
+      <summary>Read the full Conceptual Framework</summary>
+      <p>The conceptual framework of the study is based on the Input-Process-Output (IPO) model, which illustrates the relationship between the resources, development procedures, and expected outcome of the proposed Automated Multi-Outlet Smart Power Extension Using ESP32 with Scheduling and Energy Usage Monitoring. The input consists of the hardware components, software, and other requirements necessary for developing the system. The process involves the identification of system requirements, circuit design and planning, hardware assembly, ESP32 programming, ESP Rainmaker integration, energy monitoring integration, scheduling configuration, and system testing and evaluation. The output represents the developed smart power extension, which is designed to provide four independently controlled power outlets, remote ON/OFF control, automatic scheduling, total energy monitoring, and information display through an OLED screen.</p>
+      <p>The system development process began with the identification of the hardware, software, and functional requirements needed for the development of the Automated Multi-Outlet Smart Power Extension. This was followed by circuit design and planning, wherein the researchers prepared the circuit connections and component arrangements before proceeding with hardware assembly. The ESP32 was then programmed to control the system's functions, with programming and testing performed alongside hardware assembly. Afterward, the ESP32 was integrated with the ESP Rainmaker platform to enable remote control and management of the power extension through a mobile application. The PZEM-004T V3.0 was also integrated to measure the electrical parameters and combined energy consumption of the four outlets. The researchers then configured the scheduling feature to allow automatic outlet switching based on programmed schedules. Finally, system testing and evaluation were conducted to assess the operation of the developed system, identify possible problems, and determine areas for improvement.</p>
+    </details>
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+  </main>
+  <footer class="footer">
+    <p>ElectroTech Research Group &middot; Marikina Polytechnic College &middot; BIT Electronics &middot; 2026</p>
+    <p class="note">Readings, schedules and overload tests on this website are sample data for demonstration. The site is not connected to the ESP32 and does not measure or control real hardware.</p>
+  </footer>
+  <div class="player" id="player">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+    <button id="mprev" type="button" class="pbtn" aria-label="Previous song">&#9198;</button>
+    <button id="mbtn" type="button" aria-pressed="false">&#9835; Music OFF</button>
+    <button id="mnext" type="button" class="pbtn" aria-label="Next song">&#9197;</button>
+    <span id="mtitle" class="mtitle"></span>
+    <canvas id="viz" width="100" height="32" aria-hidden="true"></canvas>
+    <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+    <span id="mnote" class="note"></span>
+  </div>
+  <audio id="bgm" preload="metadata"></audio>
+  <script src="js/tracks.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

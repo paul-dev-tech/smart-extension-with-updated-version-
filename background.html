@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background of the Study | ElectroTech Research Group</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">ELECTROTECH</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html" class="active">Background</a></li>
+      <li><a href="problem.html">Problem</a></li>
+      <li><a href="benefits.html">Benefits</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="relapse.html">Relapse</a></li>
+      <li><a href="members.html">Members</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+    <section class="reveal">
+      <h1><span class="grad">Background of the Study</span></h1>
+      <p class="lead">Almost every Filipino home, school and office depends on electricity, and power extensions are widely used to run several appliances at once. An ordinary extension only distributes power. It cannot schedule appliances, show how much electricity they use, warn about overloading, or be controlled remotely. These gaps cause wasted electricity, fire risk, higher bills and inconvenience. The researchers developed a four-outlet ESP32 smart power extension with remote control, scheduling and energy monitoring, and evaluated it with Marikina Polytechnic College students and teachers using the ISO/IEC 25010:2023 model.</p>
+    </section>
+    <details class="reveal">
+      <summary>Read the full Background of the Study</summary>
+      <p>Electricity is part of almost every daily activity in Filipino homes, schools, and offices. According to the Philippine Statistics Authority (PSA, 2025), about 94.8% of Filipino households used electricity in 2023, which is approximately 26.47 million households. The Department of Energy (DOE, 2025) likewise reported that residential electricity consumption reached 41,205 gigawatt-hours in 2024. Electric fans, light bulbs, computers, laptops, and mobile-phone chargers all depend on this supply to perform their functions. As more households and institutions rely on electricity, how well people manage the appliances they connect to it becomes an important concern.</p>
+      <p>Because a room usually has only a few wall outlets, many users depend on power extensions. A power extension is an electrical device that provides additional outlets from a single power source, allowing several appliances to be used at the same time. It is common in households, schools, and offices, where the available wall outlets are often not enough for the number of devices in use. However, the Bureau of Fire Protection (BFP, 2024) reminds the public that extension cords are meant only for temporary use and not as a permanent source of power. In everyday practice, power extensions are often left connected for long hours and used to supply several appliances at once.</p>
+      <p>A conventional power extension only distributes electricity. It does not decide when appliances should run, it does not show how much electricity they draw, and it cannot be operated from a distance. Users must switch each appliance on or off by hand, or unplug it, and they must remember to do so. This simple design gives rise to several related problems: appliances are left on when they are no longer needed, the extension may be overloaded without the user noticing, users cannot see how much power they are using, and control is limited to what a person can do by hand at the location of the device. Each of these problems is discussed below.</p>
+      <p>The first problem is that appliances are often left on and waste electricity. Devices that are forgotten, left connected, or kept in standby mode continue to draw power even when nobody is using them. Meralco’s overall rate for a typical household in September 2026 was P14.7424 per kilowatt-hour, so even small amounts of wasted energy add up over a month. For households and offices, the effect is a higher electric bill with no benefit, and for the country it is unnecessary demand on the power supply.</p>
+      <p>The second problem is the risk of overloading and fire. The BFP spokesperson stated that unsafe or wrong use of electrical facilities remains the principal cause of fire incidents in the country, often due to misuse of electrical appliances, overloading of power outlets, and the practice of “octopus” connections (The Philippine Star, 2025). Overloading is also formally recognized as a fire hazard in Philippine law. The Revised Fire Code of the Philippines of 2008 (Republic Act No. 9514) defines overloading as the use of appliances that draw electrical current beyond the designed capacity of the electrical system, and it lists overloading the electrical system beyond its designated capacity among its prohibited acts. A power extension makes overloading easy to do by accident, because several appliances, such as electric fans, laptops, and chargers, can be plugged in at once while the user has no way of knowing the total load. The effects of an electrical fire can be severe, including damage to property, loss of belongings, and danger to the people inside the building.</p>
+      <p>The third problem is that users cannot see how much electricity their appliances use. An ordinary power extension has no meter or display. The voltage, current, power, and energy consumption of the connected appliances are invisible to the user, so he or she cannot tell whether the load is approaching a safe limit or which habits lead to a high bill. Without this information, people can only guess, and they find out the result when the electric bill arrives. Showing these readings in real time would let users notice high loads and adjust their use before a problem develops.</p>
+      <p>The fourth problem is that manual switching is inconvenient and offers no remote control or scheduling. When an extension is behind furniture, near the ceiling, or in another room, switching appliances is a chore, and it is impossible when the user is away from home. Appliances that should run only at certain times, such as a fan at night or a charger for a few hours, depend on the user remembering to turn them off. Automatic scheduling and remote control would remove this dependence on memory. Efficient and careful use of electricity is also a matter of national policy. The Energy Efficiency and Conservation Act (Republic Act No. 11285), signed on April 12, 2019, institutionalizes energy efficiency and conservation in the Philippines and aims to enhance the efficient use of energy. Tools that help ordinary users reduce unnecessary consumption therefore support goals that the State itself has set.</p>
+      <p>These problems affect anyone who relies on extension cords, including households, offices, and schools. They are especially relevant to the electronics students and professors of Marikina Polytechnic College, who use fans, lights, computers, laptops, and chargers every day and often need several outlets at the same time. Because these users handle electrical equipment as part of their studies and work, they are also well placed to judge whether a smart power extension is functional, reliable, and easy to use, which is why they were chosen as the respondents of this study.</p>
+      <p>In response to these problems, the researchers decided to develop the Automated Multi-Outlet Smart Power Extension Using ESP32 with Scheduling and Energy Usage Monitoring. The device has four independently controlled outlets that can be switched on or off remotely through the ESP RainMaker mobile application or automatically through user-set schedules, which addresses the problems of appliances left on and of manual, in-person switching. It also uses a PZEM-004T V3.0 module and an OLED display to show the combined voltage, current, power, and energy consumption of the connected appliances, which gives users the information they need to avoid overloading and to understand their electricity use. The researchers chose this topic because these functions are often found in separate devices or studies, and combining them in one low-cost, ESP32-based power extension offers a practical tool for households, schools, and offices. The study therefore aims to design and build the device, test the accuracy of its scheduled operations and electrical readings, and gather the evaluation of students and teachers based on the ISO/IEC 25010:2023 product quality model (ISO/IEC, 2023), specifically its functional suitability, reliability, interaction capability (usability), and safety. Because the device switches household electrical power, safety is included in the evaluation alongside the other characteristics. The respondents' comments will also be used to identify improvements to the device.</p>
+    </details>
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+  </main>
+  <footer class="footer">
+    <p>ElectroTech Research Group &middot; Marikina Polytechnic College &middot; BIT Electronics &middot; 2026</p>
+    <p class="note">Readings, schedules and overload tests on this website are sample data for demonstration. The site is not connected to the ESP32 and does not measure or control real hardware.</p>
+  </footer>
+  <div class="player" id="player">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+    <button id="mprev" type="button" class="pbtn" aria-label="Previous song">&#9198;</button>
+    <button id="mbtn" type="button" aria-pressed="false">&#9835; Music OFF</button>
+    <button id="mnext" type="button" class="pbtn" aria-label="Next song">&#9197;</button>
+    <span id="mtitle" class="mtitle"></span>
+    <canvas id="viz" width="100" height="32" aria-hidden="true"></canvas>
+    <input id="mvol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+    <span id="mnote" class="note"></span>
+  </div>
+  <audio id="bgm" preload="metadata"></audio>
+  <script src="js/tracks.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
