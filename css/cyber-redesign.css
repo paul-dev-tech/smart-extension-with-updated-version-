@@ -55,3 +55,20 @@ input,select,textarea{color:#eaf8ff;border:1px solid rgba(53,233,244,.28);border
 @media(max-width:1050px){.nav,.nav.topbar{flex-wrap:wrap;padding:10px 18px;gap:10px}.nav ul,.nav.topbar ul{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:3px}.nav .brand,.nav.topbar .brand{margin-right:auto}.hero{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)}.hero-status{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.wrap,.topbar+.wrap{width:calc(100% - 30px);padding:26px 0 58px}.hero{grid-template-columns:1fr;gap:18px;min-height:0}.hero h1{font-size:clamp(38px,11vw,54px)}.hero .strip{min-height:285px}#extension-3d{height:245px;min-height:230px}.hero-status{grid-template-columns:repeat(2,minmax(0,1fr))}.nav,.nav.topbar{padding:9px 14px}.nav li a,.nav.topbar li a{font-size:11px}.player{left:10px;right:10px;bottom:10px;width:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Dashboard icon treatment: restrained neon accents tuned to the navy glass panels. */
+.feature-card .icon-heading{display:flex;align-items:center;gap:11px;margin:0 0 10px;font-size:15px}
+.dashboard-icon{display:inline-grid;place-items:center;flex:0 0 auto;width:38px;height:38px;border:1px solid currentColor;border-radius:11px;background:rgba(10,34,53,.82);box-shadow:inset 0 0 14px currentColor,0 0 13px rgba(0,0,0,.16)}
+.dashboard-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-icon.cyan{color:#42e8f4;background:rgba(21,160,183,.12);border-color:rgba(66,232,244,.42)}
+.dashboard-icon.blue{color:#68aaff;background:rgba(53,122,220,.13);border-color:rgba(104,170,255,.42)}
+.dashboard-icon.green{color:#54e2b1;background:rgba(37,174,129,.12);border-color:rgba(84,226,177,.4)}
+.dashboard-icon.amber{color:#ffc86b;background:rgba(196,129,45,.12);border-color:rgba(255,200,107,.42)}
+.icon-label{display:flex;align-items:center;gap:9px}
+.dashboard-icon.mini{width:27px;height:27px;border-radius:8px;box-shadow:inset 0 0 9px currentColor}
+.dashboard-icon.mini svg{width:15px;height:15px;stroke-width:2}
+.metric-card{position:relative}
+.metric-card .lab{color:#a9c4d5;font-size:12px}
+.metric-card .reading-value,.metric-card strong{color:#eaf8ff}
+.feature-card:hover .dashboard-icon{filter:brightness(1.16);box-shadow:inset 0 0 16px currentColor,0 0 17px currentColor}
+@media(max-width:700px){.feature-card .icon-heading{font-size:14px}.dashboard-icon{width:34px;height:34px}}
