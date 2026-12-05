@@ -72,3 +72,62 @@ input,select,textarea{color:#eaf8ff;border:1px solid rgba(53,233,244,.28);border
 .metric-card .reading-value,.metric-card strong{color:#eaf8ff}
 .feature-card:hover .dashboard-icon{filter:brightness(1.16);box-shadow:inset 0 0 16px currentColor,0 0 17px currentColor}
 @media(max-width:700px){.feature-card .icon-heading{font-size:14px}.dashboard-icon{width:34px;height:34px}}
+
+/* Icon rendering fix: force compact outline SVGs above legacy/global SVG rules. */
+.dashboard-icon{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:38px!important;
+  height:38px!important;
+  min-width:38px!important;
+  min-height:38px!important;
+  flex:0 0 38px!important;
+  overflow:hidden!important;
+  color:inherit;
+}
+.dashboard-icon svg{
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  min-width:20px!important;
+  min-height:20px!important;
+  max-width:20px!important;
+  max-height:20px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.9!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  overflow:visible!important;
+}
+.dashboard-icon.mini{
+  width:27px!important;
+  height:27px!important;
+  min-width:27px!important;
+  min-height:27px!important;
+  flex-basis:27px!important;
+}
+.dashboard-icon.mini svg{
+  width:15px!important;
+  height:15px!important;
+  min-width:15px!important;
+  min-height:15px!important;
+  max-width:15px!important;
+  max-height:15px!important;
+}
+.feature-card .icon-heading{
+  display:flex!important;
+  align-items:center!important;
+  gap:11px!important;
+}
+.metric-card .icon-label{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin-bottom:15px!important;
+}
+.dashboard-icon.cyan{color:#42e8f4!important}
+.dashboard-icon.blue{color:#68aaff!important}
+.dashboard-icon.green{color:#54e2b1!important}
+.dashboard-icon.amber{color:#ffc86b!important}
