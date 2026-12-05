@@ -1659,3 +1659,23 @@ body::before {
 .metric-card strong { color:#effaff; font-size:26px; }
 @media(max-width:800px) { .topbar { flex-wrap:wrap; padding:12px 18px; } .topbar ul { order:3; width:100%; height:34px; overflow-x:auto; } .connection-pill { margin-left:auto; } .topbar + .wrap { width:min(100% - 32px,560px); padding-top:30px; } .metrics-grid { grid-template-columns:repeat(2,1fr); } }
 @media(max-width:520px) { .topbar .connection-pill { display:none; } .safety-banner { flex-wrap:wrap; } .safety-banner > strong { width:100%; margin-left:48px; } }
+
+/* Partial rollback: preserve the original Features layout while upgrading only protection. */
+.protection-layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr); gap:20px; align-items:center; margin-top:16px; }
+.protection-visual { min-width:0; padding:12px; border:1px solid var(--site-line); border-radius:12px; background:rgba(7,23,34,.4); }
+.fuse-wrap { overflow:hidden; border:1px solid var(--site-line); border-radius:10px; background:rgba(7,23,34,.45); }
+.fuse-wrap svg { display:block; width:100%; height:auto; min-height:170px; }
+.protection-copy { margin:0; color:var(--site-muted); font-size:12px; line-height:1.6; }
+.protection-panel .protection-readouts { margin:14px 0 0; }
+.protection-panel .protection-readouts > div { text-align:left; }
+.protection-panel .protection-readouts strong { color:var(--site-primary); }
+.protection-panel .protection-side { display:grid; gap:13px; }
+.protection-panel .protection-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.protection-panel .status.warn strong { color:var(--site-warning); }
+.protection-panel .status.over strong { color:var(--site-danger); }
+.protection-panel .state-pill.warning { background:rgba(246,200,95,.12); color:var(--site-warning); }
+.protection-panel .state-pill.overload { background:rgba(255,113,128,.13); color:var(--site-danger); }
+.protection-panel .gauge { margin:0; height:10px; }
+.protection-panel .gfill { width:20%; }
+.flow-particle-old { fill:#ffd23f; filter:drop-shadow(0 0 4px #ffd23f); }
+@media (max-width:900px) { .protection-layout { grid-template-columns:1fr; } }
