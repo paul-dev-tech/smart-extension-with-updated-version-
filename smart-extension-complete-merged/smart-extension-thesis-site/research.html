@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Hub (Chapters 1–3) — ELECTROTECH | Group 5</title>
+  <meta name="description" content="IPO conceptual framework, 8-step process, ISO/IEC 25010:2023 evaluation plan, statistical treatments, and APA references." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-base-path="">
+  <div class="sim-ribbon">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span><strong>DEMO SIMULATION:</strong> Interactive readings are virtual prototypes &mdash; not connected to live 220V hardware.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ELECTROTECH Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>
+          ELECTROTECH
+          <span class="brand-sub">MPC &middot; BIT Electronics &middot; Group 5</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a class="nav-link " href="index.html">Overview</a>
+        <a class="nav-link " href="demo.html">Live Demo</a>
+        <a class="nav-link " href="hardware.html">Hardware</a>
+        <a class="nav-link active" href="research.html">Research</a>
+        <a class="nav-link " href="music.html">Music</a>
+        <a class="nav-link " href="team.html">Group 5</a>
+      </nav>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="Mobile Navigation">
+      <div class="mobile-nav-list">
+        <a class="nav-link " href="index.html">Overview</a>
+        <a class="nav-link " href="demo.html">Live Demo</a>
+        <a class="nav-link " href="hardware.html">Hardware</a>
+        <a class="nav-link active" href="research.html">Research</a>
+        <a class="nav-link " href="music.html">Music</a>
+        <a class="nav-link " href="team.html">Group 5</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <span class="eyebrow burgundy">Thesis Documentation &middot; Chapters 1&ndash;3</span>
+      <h1 class="hero-title" style="font-size:clamp(1.45rem,2.4vw,2rem);margin-top:6px;">
+        Conceptual Framework &amp; Methodology Hub
+      </h1>
+      <p class="card-subtitle" style="max-width:70ch;">
+        <em>Development of an Automated Multi-Outlet Smart Power Extension Using ESP32 with Scheduling and Energy Usage Monitoring</em> &mdash; Marikina Polytechnic College, Institute of Technical Teacher Education (November 2026).
+      </p>
+
+      <!-- IPO Conceptual Framework -->
+      <section class="bento-card mt-20">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow burgundy">Chapter 2 &middot; Conceptual Model</span>
+            <h2 class="card-title">Input &ndash; Process &ndash; Output (IPO) Framework</h2>
+          </div>
+          <span class="pill pill-slate">With Feedback Loop</span>
+        </div>
+
+        <div class="ipo-grid">
+          <div class="ipo-box">
+            <h3>Input</h3>
+            <ul class="clean-list">
+              <li>ESP32 DevKit V1 &amp; 4-channel relay module</li>
+              <li>PZEM-004T V3.0 energy monitoring sensor</li>
+              <li>OLED display, DS3231 RTC, HLK-PM01 PSU</li>
+              <li>ESP RainMaker platform &amp; Arduino IDE</li>
+              <li>Electrical test loads (bulbs, fans, chargers, laptops)</li>
+              <li>Reference power meter for accuracy testing</li>
+            </ul>
+          </div>
+
+          <div class="ipo-box">
+            <h3>Process</h3>
+            <ul class="clean-list">
+              <li>1. Requirements identification</li>
+              <li>2. Circuit design &amp; planning</li>
+              <li>3. Hardware assembly</li>
+              <li>4. ESP32 programming</li>
+              <li>5. ESP RainMaker integration</li>
+              <li>6. Energy monitoring integration</li>
+              <li>7. Scheduling configuration</li>
+              <li>8. System testing &amp; evaluation</li>
+            </ul>
+          </div>
+
+          <div class="ipo-box">
+            <h3>Output</h3>
+            <ul class="clean-list">
+              <li>Automated multi-outlet smart power extension</li>
+              <li>Four independently controlled AC outlets</li>
+              <li>Remote ON/OFF switching via mobile app</li>
+              <li>Automated DS3231 time scheduling</li>
+              <li>Combined total energy usage monitoring</li>
+              <li>Live onboard OLED information display</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-steps">
+          <div class="step-card"><span class="step-num">STEP 01</span>Requirements Identification</div>
+          <div class="step-card"><span class="step-num">STEP 02</span>Circuit Design &amp; Planning</div>
+          <div class="step-card"><span class="step-num">STEP 03</span>Hardware Assembly</div>
+          <div class="step-card"><span class="step-num">STEP 04</span>ESP32 Programming</div>
+          <div class="step-card"><span class="step-num">STEP 05</span>ESP RainMaker Integration</div>
+          <div class="step-card"><span class="step-num">STEP 06</span>Energy Monitoring Integration</div>
+          <div class="step-card"><span class="step-num">STEP 07</span>Scheduling Configuration</div>
+          <div class="step-card"><span class="step-num">STEP 08</span>System Testing &amp; Evaluation</div>
+        </div>
+      </section>
+
+      <!-- Research Design & Likert Scale -->
+      <section class="bento-grid-home mt-20">
+        <div class="bento-card span-6">
+          <span class="eyebrow burgundy">Chapter 3 &middot; Sampling</span>
+          <h2 class="card-title mt-8">Respondents (Purposive Sampling)</h2>
+          <p class="card-subtitle">Descriptive Research Method with Quantitative Approach.</p>
+          <div class="spec-table-wrap mt-12">
+            <table class="data-table" style="min-width:100%;">
+              <thead>
+                <tr>
+                  <th>Respondent Group</th>
+                  <th>Count</th>
+                  <th>Affiliation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Group 1: Electronics Students</strong></td>
+                  <td class="mono"><strong>50</strong></td>
+                  <td>BIT Electronics, MPC</td>
+                </tr>
+                <tr>
+                  <td><strong>Group 2: Professors</strong></td>
+                  <td class="mono"><strong>10</strong></td>
+                  <td>Electronics &amp; Electrical, MPC</td>
+                </tr>
+                <tr>
+                  <td><strong>Total Sample (N)</strong></td>
+                  <td class="mono"><strong>60</strong></td>
+                  <td>Academic Year 2026&ndash;2027</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout info mt-12">
+            <strong>Null Hypothesis (H&#8320;):</strong> There is no significant difference between the evaluation ratings of BIT Electronics students and Electronics/Electrical professors across Functional Suitability, Reliability, Safety, and Interaction Capability (Usability) at <strong>&alpha; = 0.05</strong>.
+          </div>
+        </div>
+
+        <div class="bento-card span-6">
+          <span class="eyebrow burgundy">Instrument &middot; ISO/IEC 25010:2023</span>
+          <h2 class="card-title mt-8">4-Point Likert Scale</h2>
+          <p class="card-subtitle">Administered after the recorded video demo and supervised live operation.</p>
+          <div class="spec-table-wrap mt-12">
+            <table class="data-table" style="min-width:100%;">
+              <thead>
+                <tr>
+                  <th>Scale</th>
+                  <th>Range</th>
+                  <th>Verbal Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong>4</strong></td>
+                  <td class="mono">3.26 &ndash; 4.00</td>
+                  <td><span class="pill pill-emerald">Strongly Agree (SA)</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>3</strong></td>
+                  <td class="mono">2.51 &ndash; 3.25</td>
+                  <td><span class="pill pill-slate">Agree (A)</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>2</strong></td>
+                  <td class="mono">1.76 &ndash; 2.50</td>
+                  <td><span class="pill pill-amber">Disagree (D)</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>1</strong></td>
+                  <td class="mono">1.00 &ndash; 1.75</td>
+                  <td><span class="pill pill-danger">Strongly Disagree (SD)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistical Treatment -->
+      <section class="bento-card mt-20">
+        <span class="eyebrow">Data Analysis</span>
+        <h2 class="card-title mt-8">Statistical Treatment of Data</h2>
+        <div class="formula-grid mt-12">
+          <div class="formula-box">
+            <strong>1. Percentage of Successful Operations</strong>
+            <div class="formula-expr">% Success = (Successful Operations / Total Scheduled Operations) &times; 100</div>
+          </div>
+          <div class="formula-box">
+            <strong>2. Percentage Error (vs. Reference Meter)</strong>
+            <div class="formula-expr">% Error = (|Device Reading &minus; Reference Reading| / Reference Reading) &times; 100</div>
+          </div>
+          <div class="formula-box">
+            <strong>3. Weighted Mean (ISO/IEC 25010 Ratings)</strong>
+            <div class="formula-expr">WM = &Sigma;(f &times; x) / N</div>
+          </div>
+          <div class="formula-box">
+            <strong>4. Mann&ndash;Whitney U Test (&alpha; = 0.05)</strong>
+            <div class="formula-expr">Compares ordinal Likert ratings of 50 students vs. 10 professors</div>
+          </div>
+        </div>
+        <p class="card-subtitle mt-12">
+          Open-ended comments and improvement suggestions are summarized using <strong>Frequency and Percentage Distribution</strong>.
+        </p>
+      </section>
+
+      <!-- Scope & Delimitations Summary -->
+      <section class="bento-card mt-20">
+        <span class="eyebrow burgundy">Scope &amp; Delimitations</span>
+        <h2 class="card-title mt-8">Key Project Boundaries &amp; Pre-Defense Notes</h2>
+        <ul class="clean-list mt-12">
+          <li><strong>Combined Measurement:</strong> Uses one PZEM-004T V3.0 sensor, so V/A/W/kWh reflect the combined total across all four outlets rather than individual outlet consumption.</li>
+          <li><strong>Connectivity Dependency:</strong> Remote control via ESP RainMaker requires an active internet connection; manual push buttons remain functional locally.</li>
+          <li><strong>Evaluation Coverage:</strong> Covers four ISO/IEC 25010:2023 characteristics; respondent Safety ratings reflect observed operation, not formal electrical certification testing.</li>
+          <li><strong>Rated Load Confirmation:</strong> Exact final rated current (A) and wattage (W) will be finalized and inserted into Chapter 1 Scope and Chapter 4 testing tables after load verification.</li>
+        </ul>
+      </section>
+
+      <!-- References -->
+      <section class="bento-card mt-20">
+        <span class="eyebrow">APA 7th References</span>
+        <h2 class="card-title mt-8">Core Literature &amp; Studies Cited</h2>
+        <div id="ref-list" class="ref-list mt-12"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ELECTROTECH &middot; Group 5 Thesis Showcase</strong><br />
+        <span>Marikina Polytechnic College &middot; BIT Major in Electronics &middot; A.Y. 2026&ndash;2027</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="index.html#researchers" style="color:var(--burgundy);font-weight:600;">Researchers</a>
+        <a href="demo.html" style="color:var(--ink-secondary);font-weight:600;">Simulator</a>
+        <a href="https://github.com/paul-dev-tech/smart-extension-with-updated-version-" target="_blank" rel="noopener noreferrer" style="color:var(--ink-secondary);font-weight:600;">GitHub Repo &nearr;</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
