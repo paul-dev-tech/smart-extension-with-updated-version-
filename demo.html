@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Virtual Simulator — ELECTROTECH | Group 5</title>
+  <meta name="description" content="Interactive 4-outlet virtual ESP32 smart power extension demo with DS3231 schedules, combined PZEM-004T V3.0 readout, OLED screen, and 10A overload trip simulation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-base-path="">
+  <div class="sim-ribbon">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span><strong>DEMO SIMULATION:</strong> Interactive readings are virtual prototypes &mdash; not connected to live 220V hardware.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ELECTROTECH Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>
+          ELECTROTECH
+          <span class="brand-sub">MPC &middot; BIT Electronics &middot; Group 5</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a class="nav-link " href="index.html">Overview</a>
+        <a class="nav-link active" href="demo.html">Live Demo</a>
+        <a class="nav-link " href="hardware.html">Hardware</a>
+        <a class="nav-link " href="research.html">Research</a>
+        <a class="nav-link " href="music.html">Music</a>
+        <a class="nav-link " href="team.html">Group 5</a>
+      </nav>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="Mobile Navigation">
+      <div class="mobile-nav-list">
+        <a class="nav-link " href="index.html">Overview</a>
+        <a class="nav-link active" href="demo.html">Live Demo</a>
+        <a class="nav-link " href="hardware.html">Hardware</a>
+        <a class="nav-link " href="research.html">Research</a>
+        <a class="nav-link " href="music.html">Music</a>
+        <a class="nav-link " href="team.html">Group 5</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow burgundy">Virtual Hardware Console</span>
+          <h1 class="hero-title" style="font-size:clamp(1.45rem,2.4vw,2rem);margin-top:6px;">
+            Interactive Smart Extension Simulator
+          </h1>
+          <p class="card-subtitle">
+            Mirrors our single <strong>PZEM-004T V3.0</strong> (combined reading across all four outlets), <strong>DS3231 RTC</strong> scheduling, and <strong>ESP RainMaker</strong> switching workflow.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-all-on" type="button" class="btn btn-secondary btn-sm">Standard ON</button>
+          <button id="btn-all-off" type="button" class="btn btn-secondary btn-sm">All OFF</button>
+        </div>
+      </div>
+
+      <div class="callout info" style="margin-bottom:18px;">
+        <strong>Honest Scope Note:</strong> Individual appliance watt presets inside each card are <em>simulated load profiles</em> so you can test combined totals. The actual physical prototype uses <strong>one PZEM-004T V3.0 module</strong> and therefore reports <strong>combined total</strong> V, A, W, and kWh&mdash;not separate per-outlet metering.
+      </div>
+
+      <div class="demo-grid">
+        <!-- Left: 4 Outlets -->
+        <section aria-label="Four Controlled Outlets">
+          <div id="demo-outlet-grid" class="outlet-card-grid"></div>
+
+          <div class="bento-card mt-16">
+            <div class="card-head" style="margin-bottom:8px;">
+              <div>
+                <span class="eyebrow">Safety &amp; Protection Demo</span>
+                <h2 class="card-title" style="font-size:1.05rem;">Manual Override &amp; Overload Test</h2>
+              </div>
+              <span class="pill pill-amber">Demo Limit: 10.0A</span>
+            </div>
+            <p class="card-subtitle">
+              Test how the physical <strong>Master Cutoff</strong> switch isolates AC loads while keeping 5V logic active, or trigger a simulated &gt;10A spike to watch all four relays open.
+            </p>
+            <div class="controls-stack">
+              <button id="btn-master-cutoff" type="button" class="btn btn-secondary btn-sm">Engage Master Cutoff</button>
+              <button id="btn-sim-overload" type="button" class="btn btn-danger btn-sm">Simulate 10A Overload Trip</button>
+              <button id="btn-reset-trip" type="button" class="btn btn-primary btn-sm">Reset Overload Trip</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Combined Telemetry, OLED, Cost & Logs -->
+        <aside style="display:grid;gap:16px;" aria-label="Combined Telemetry and OLED Display">
+          <div class="bento-card">
+            <div class="card-head" style="margin-bottom:10px;">
+              <div>
+                <span class="eyebrow burgundy">Onboard Display Preview</span>
+                <h2 class="card-title" style="font-size:1.05rem;">OLED Status Panel</h2>
+              </div>
+              <span class="pill pill-slate mono">I&sup2;C</span>
+            </div>
+
+            <div class="oled-frame">
+              <div class="oled-screen">
+                <div class="oled-top">
+                  <span>ESP32-EXT</span>
+                  <span id="oled-clock">00:00:00</span>
+                </div>
+                <div id="oled-metrics" class="oled-metrics"></div>
+                <div class="oled-status">
+                  <span id="oled-status-text">ACTIVE: 2/4 OUTLETS</span>
+                  <span>WiFi: SIM</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:600;margin-bottom:6px;">
+                <span>Combined Load Meter (Demo Fuse)</span>
+                <span id="load-meter-label" class="mono">0.36 A / 10.0 A</span>
+              </div>
+              <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                <div id="load-meter-fill" class="meter-fill"></div>
+              </div>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="stat-box">
+                <div class="stat-label">Voltage</div>
+                <div id="tel-voltage" class="stat-value" style="font-size:1.2rem;">220.4 V</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Current</div>
+                <div id="tel-current" class="stat-value" style="font-size:1.2rem;">0.36 A</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Total Power</div>
+                <div id="tel-power" class="stat-value burgundy" style="font-size:1.2rem;">80 W</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Energy (Sim)</div>
+                <div id="tel-energy" class="stat-value" style="font-size:1.2rem;">0.420 kWh</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <span class="eyebrow">Cost Estimate (Sept 2026 Rate)</span>
+            <h2 class="card-title mt-8" style="font-size:1.05rem;">Meralco &#8369;14.7424 / kWh</h2>
+            <div class="telemetry-grid">
+              <div class="stat-box">
+                <div class="stat-label">Current Burn</div>
+                <div id="tel-cost-hr" class="stat-value" style="font-size:1.05rem;">&#8369;1.18 / hr</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">8-Hour Run</div>
+                <div id="tel-cost-day" class="stat-value" style="font-size:1.05rem;">&#8369;9.44</div>
+              </div>
+            </div>
+            <div class="stat-box mt-12" style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="stat-label">Accumulated Sim Energy Cost</span>
+              <span id="tel-cost-total" class="mono" style="font-weight:700;color:var(--burgundy);">&#8369;6.19</span>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <span class="eyebrow">Event Log</span>
+            <h2 class="card-title mt-8" style="font-size:1.02rem;">Switching &amp; Schedule Activity</h2>
+            <div id="event-log" class="event-log"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Summary Bar -->
+  <div class="mobile-sticky-bar" aria-live="polite">
+    <div><strong id="sticky-watts">80 W</strong> &middot; <span id="sticky-amps">0.36 A</span></div>
+    <span id="sticky-state" class="pill pill-burgundy">2/4 ON</span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ELECTROTECH &middot; Group 5 Thesis Showcase</strong><br />
+        <span>Marikina Polytechnic College &middot; BIT Major in Electronics &middot; A.Y. 2026&ndash;2027</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="index.html#researchers" style="color:var(--burgundy);font-weight:600;">Researchers</a>
+        <a href="demo.html" style="color:var(--ink-secondary);font-weight:600;">Simulator</a>
+        <a href="https://github.com/paul-dev-tech/smart-extension-with-updated-version-" target="_blank" rel="noopener noreferrer" style="color:var(--ink-secondary);font-weight:600;">GitHub Repo &nearr;</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/simulator.js"></script>
+</body>
+</html>
